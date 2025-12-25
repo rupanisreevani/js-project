@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunidhi Chauhan Event</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter, Arial, sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#111;
+}
+
+/* ================= EVENT ================= */
+
+.event-wrapper{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 16px;
+}
+
+.event-banner{
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.event-banner img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+
+.event-content{
+  margin-top:24px;
+}
+
+.event-content h1{
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+.event-info{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.info-item{
+  display:flex;
+  gap:12px;
+  color:#444;
+}
+
+.icon{
+  background:#f3f3f3;
+  padding:8px;
+  border-radius:10px;
+}
+
+/* ================= TICKETS ================= */
+
+.tickets-container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 16px;
+}
+
+.tickets-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.btn-primary{
+  background:#ff2c5d;
+  color:#fff;
+  border:none;
+  padding:12px 22px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.alert-box{
+  margin-top:25px;
+  padding:20px;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,0.06);
+  display:flex;
+  justify-content:space-between;
+}
+
+.alert-left{
+  display:flex;
+  gap:14px;
+}
+
+.switch{
+  width:44px;
+  height:24px;
+  position:relative;
+}
+
+.switch input{display:none;}
+
+.slider{
+  position:absolute;
+  inset:0;
+  background:#ddd;
+  border-radius:20px;
+}
+
+.slider::before{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#fff;
+  border-radius:50%;
+  top:3px;
+  left:3px;
+  transition:0.3s;
+}
+
+input:checked + .slider{
+  background:#ff2c5d;
+}
+
+input:checked + .slider::before{
+  transform:translateX(20px);
+}
+
+.no-tickets{
+  margin:30px 0;
+  padding:18px;
+  background:#fafafa;
+  border-radius:12px;
+}
+
+/* ================= SELL CARD ================= */
+
+.sell-card{
+  background:#fff1f4;
+  padding:28px;
+  border-radius:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.emoji{
+  font-size:60px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+  background:#0c0c0c;
+  color:#fff;
+  padding:60px 80px 20px;
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+.footer-logo{
+  font-weight:800;
+  font-size:28px;
+}
+
+.supported{
+  color:#999;
+  font-size:12px;
+  margin:20px 0 10px;
+}
+
+.support-box{
+  background:#fff;
+  color:#000;
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:10px;
+  width:200px;
+  font-size:14px;
+}
+
+.footer-col h4{
+  color:#999;
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col ul li{
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.footer-col ul li:hover{
+  color:#ff2c5d;
+}
+
+.icon1{
+  display:flex;
+  gap:15px;
+}
+
+.icon1 a{
+  color:#fff;
+  font-size:22px;
+  transition:0.3s;
+}
+
+.icon1 a:hover{
+  color:#ff2c5d;
+  transform:translateY(-3px);
+}
+
+.footer-bottom{
+  border-top:1px solid #222;
+  margin-top:40px;
+  padding-top:20px;
+  text-align:center;
+  font-size:14px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= EVENT ================= -->
+<div class="event-wrapper">
+  <div class="event-banner">
+    <img src="sunidhi img.webp" alt="Sunidhi Chauhan">
+  </div>
+
+  <div class="event-content">
+    <h1>Sunidhi Chauhan – I Am Home India<br>Tour 2025–26 | Chennai</h1>
+
+    <div class="event-info">
+      <div class="info-item">
+        <span class="icon">📍</span>
+        <span>Venue To Be Announced, Chennai</span>
+      </div>
+      <div class="info-item">
+        <span class="icon">📅</span>
+        <span>Sat, Feb 7 at 7:00 PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TICKETS ================= -->
+<div class="tickets-container">
+
+  <div class="tickets-header">
+    <h2>Tickets</h2>
+    <button class="btn-primary">Sell tickets</button>
+  </div>
+
+  <div class="alert-box">
+    <div class="alert-left">
+      <span>🔔</span>
+      <div>
+        <h4>Ticket Alerts</h4>
+        <p>Be first to know when tickets are available</p>
+      </div>
+    </div>
+    <label class="switch">
+      <input type="checkbox">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="no-tickets">
+    <strong>No tickets available!</strong>
+  </div>
+
+  <div class="sell-card">
+    <div>
+      <h3>Looking to sell your tickets?</h3>
+      <p>List your tickets and sell them fast.</p>
+      <button class="btn-primary">Sell tickets</button>
+    </div>
+    <div class="emoji">🎟️</div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h2 class="footer-logo">TAKE MY<br>TICKETS</h2>
+      <p class="supported">SUPPORTED BY</p>
+      <div class="support-box"><img src="zoho.svg" alt="">Zoho for Startups</div>
+      <div class="support-box"><img src="zoho.svg" alt="">Microsoft for Startups</div>
+      <div class="support-box"><img src="zoho.svg" alt="">#startupindia</div>
+    </div>
+
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li>Browse Events</li>
+        <li>Re-sell Tickets</li>
+        <li>List Your Event</li>
+        <li>Scanner App</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>COMPANY</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Privacy Policy</li>
+        <li>Terms & Conditions</li>
+        <li>Contact Us</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>FOLLOW US</h4>
+      <div class="icon1">
+        <a href="https://facebook.com" target="_blank"><ion-icon name="logo-facebook"></ion-icon></a>
+        <a href="https://instagram.com" target="_blank"><ion-icon name="logo-instagram"></ion-icon></a>
+        <a href="https://linkedin.com" target="_blank"><ion-icon name="logo-linkedin"></ion-icon></a>
+        <a href="https://twitter.com" target="_blank"><ion-icon name="logo-twitter"></ion-icon></a>
+        <a href="https://youtube.com" target="_blank"><ion-icon name="logo-youtube"></ion-icon></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Take My Tickets. All rights reserved.
+  </div>
+</footer>
+
+<!-- ================= ICON SCRIPTS ================= -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+</html>
