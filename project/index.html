@@ -1,0 +1,516 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TakeMyTickets</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <!-- Ionicons CDN -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold text-danger" href="#" style="font-size: 28px;">
+      TAKE MY TICKETS
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Content -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- Location -->
+      <ul class="navbar-nav ms-3">
+        <li class="nav-item">
+          <select class="form-select form-select-sm location-dropdown">
+            <option>Hyderabad</option>
+            <option>Bangalore</option>
+            <option>Mumbai</option>
+            <option>Chennai</option>
+          </select>
+        </li>
+      </ul>
+
+      <!-- Right Menu -->
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <li class="nav-item mx-3">
+          <a class="nav-link nav-text" href="#">Re-sell tickets</a>
+        </li>
+
+        <li class="nav-item mx-2">
+          <a href="listyourevent.html"><button class="btn btn-danger px-4 rounded-pill">List your event</button></a>
+        </li>
+
+      
+<!-- !-- NAVBAR BUTTON --> 
+  <ul class="nav justify-content-end p-3">
+    <li class="nav-item mx-2">
+      <button class="btn btn-outline-dark px-4 rounded-pill"
+              data-bs-toggle="modal"
+              data-bs-target="#loginModal">
+        Login / Signup
+      </button>
+    </li>
+  </ul>
+
+  <!-- MODAL -->
+  <div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- NAME (SIGNUP ONLY) -->
+          <input type="text" id="name" class="form-control mb-3 d-none" placeholder="Full Name">
+
+          <input type="email" id="email" class="form-control mb-3" placeholder="Email">
+          <input type="password" id="password" class="form-control mb-3" placeholder="Password">
+
+          <button class="btn btn-dark w-100" onclick="submitForm()">
+            Login
+          </button>
+
+          <p class="text-center mt-3">
+            <span id="toggleText">New user?</span>
+            <span class="toggle-link" onclick="toggleForm()">Signup</span>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero text-center d-flex flex-column justify-content-center align-items-center">
+  <h1 class="fw-bold hero-main">We bring you the</h1>
+  <h1 class="fw-bold hero-highlight">
+    <span class="pink-text">hottest events</span> in town!
+  </h1>
+
+  <!-- Search Input -->
+  <div class="search-box mt-4">
+    <input type="text" class="form-control form-control-lg search-input" placeholder="Search by event" />
+  </div>
+</section>
+
+<!-- ================= LOGIN / SIGNUP MODAL ================= -->
+<div class="modal fade" id="loginModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4 text-center rounded-4">
+
+      <!-- LOGO -->
+      <img 
+        src="https://via.placeholder.com/80"
+        class="rounded-circle mx-auto mb-3"
+        alt="Logo"
+        style="width: 80px; height: 80px;"
+      />
+
+      <!-- HEADING -->
+      <h4 class="fw-bold mb-2">Login or Sign up</h4>
+      <p class="text-muted small mb-4">to Takemytickets</p>
+
+      <!-- EMAIL BUTTON -->
+      <button class="btn btn-dark w-100 py-2 rounded-pill mb-3">
+        Continue with Email
+      </button>
+
+      <!-- OR DIVIDER -->
+      <div class="divider my-3 d-flex align-items-center">
+        <hr class="flex-grow-1" />
+        <span class="mx-2 text-muted small">or</span>
+        <hr class="flex-grow-1" />
+      </div>
+
+      <!-- GOOGLE LOGIN (OPTIONAL) -->
+      <button class="btn btn-outline-dark w-100 py-2 rounded-pill mb-2">
+        Continue with Google
+      </button>
+
+      <!-- PHONE OPTION -->
+      <button class="btn btn-outline-dark w-100 py-2 rounded-pill">
+        Continue with Phone
+      </button>
+
+      <!-- FOOTER TEXT -->
+      <p class="text-muted mt-3 small">
+        By continuing, you agree to our <a href="#" class="text-danger">Terms & Privacy</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= HERO1 SECTION ================= -->
+<section class="hero1 d-flex align-items-center">
+  <div class="container text-center">
+
+    <div class="alert-box mb-4">
+      Calling All Event Organizers! Your Ticketing Solution Is Here!
+    </div>
+
+    <h1 class="hero1-title mb-4">
+      Create Events, Sell Tickets, Grow<br>
+      Your Audience — All for <span class="highlight">Free!</span>
+    </h1>
+
+    <a href="browseevents.html" class="btn btn-event hero1-btn me-3">
+      List your event
+    </a>
+
+    <a href="Bookacall.html" class="btn btn-event hero1-btn">
+      Book a Call
+    </a>
+
+  </div>
+</section>
+
+
+    <div class="row gy-4">
+
+        <!-- EVENT CARD 1 -->
+        <div class="col-md-6">
+            <div class="event-card shadow-sm">
+                <div class="event-img">
+                    <span class="price-tag">₹1600 onwards</span>
+                    <a href="aboutimg.html"><img src="1760670756740kcrvf5lx79q_eventCropImage.webp" alt="",width></a>
+                    <div class="date-badge">
+                        <span class="month">JUN</span>
+                        <span class="day">5</span>
+                    </div>
+                </div>
+
+                <div class="event-info p-3">
+                    <h4 class="event-title">The Mist Festival</h4>
+
+                    <p class="event-meta"><i class="bi bi-clock"></i> Jun 5, 5:00 PM</p>
+                    <p class="event-meta"><i class="bi bi-geo-alt"></i> Phi Ro Sha Resort</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EVENT CARD 2 -->
+        <div class="col-md-6">
+            <div class="event-card shadow-sm">
+                <div class="event-img">
+                    <span class="price-tag green">₹2499 onwards</span>
+                    <a href="sunidhi1.html"><img src="sunidhi img.webp" alt=""></a>
+                    <div class="date-badge">
+                        <span class="month">DEC</span>
+                        <span class="day">7</span>
+                    </div>
+                </div>
+
+                <div class="event-info p-3">
+                    <h4 class="event-title">Sunidhi Chauhan - I Am Home India Tour 2025-26 | Chennai</h4>
+
+                    <p class="event-meta"><i class="bi bi-clock"></i> DEC 7,7:00PM</p>
+                    <p class="event-meta"><i class="bi bi-geo-alt"></i>Venue To Be Announced: Chennai, Chennai </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- EVENT CARD 3 -->
+    <div class="col-md-6">
+            <div class="event-card shadow-sm">
+                <div class="event-img">
+                    <span class="price-tag green">₹2499 onwards</span>
+                    <a href="aboutimg2.html"><img src="691d5650da7315c3af9e1cb2_eventCropImage.webp" alt=""></a>
+                    <div class="date-badge">
+                        <span class="month">DEC</span>
+                        <span class="day">13</span>
+                    </div>
+                </div>
+
+                <div class="event-info p-3">
+                    <h4 class="event-title">Beat Route – The Music Nomads</h4>
+
+                    <p class="event-meta"><i class="bi bi-clock"></i> Dec 13, 5:00 PM</p>
+                    <p class="event-meta"><i class="bi bi-geo-alt"></i> #33/6, Bananadur Village, Bidadi</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+
+</div>
+
+<!-- SELL TICKETS SECTION -->
+<div class="sell-section">
+  <div class="sell-card">
+    <div class="sell-left">
+      <div class="ticket-icon">🎟️</div>
+      <div>
+        <h3>Got extra tickets to an event?</h3>
+        <p>List them now to find buyers soon.</p>
+      </div>
+    </div>
+
+    <button class="sell-btn" onclick="openLogin()">Sell tickets now</button>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeLogin()">×</span>
+
+    <h2>Welcome Back</h2>
+    <p>Please login to continue</p>
+
+    <input type="email" placeholder="Email address">
+    <input type="password" placeholder="Password">
+
+    <button class="login-btn">Login</button>
+
+    <p class="signup-text">
+      New user? <a href="#">Sign up</a>
+    </p>
+  </div>
+</div>
+<section class="testimonials">
+  <div class="container">
+
+    <h1 class="testimonial-title">
+      Echoes of excitement: Our<br>
+      fans <span>spread the word</span>
+    </h1>
+
+    <div class="testimonial-cards">
+
+      <!-- CARD 1 -->
+      <div class="testimonial-card">
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=15" alt="">
+          <div>
+            <h4>Jojiabijjan Sreenivas || தமிழ்வாஸ்</h4>
+            <span>@i_sreenivas</span>
+          </div>
+        </div>
+        <p>
+          Would’ve sent the link of TakeMyTickets to at least 100 people this week.
+          <br><br>
+          Managed to get the last minute resale tickets for the ARR concert at
+          <a href="#">takemytickets.co.in</a>
+        </p>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="testimonial-card">
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=32" alt="">
+          <div>
+            <h4>MJ</h4>
+            <span>@thaumaturgist77</span>
+          </div>
+        </div>
+        <p>
+          Makkale this site works like a charm.
+          <br><br>
+          Just got two tickets @arrahman concert.
+          <a href="#">@takemy_tickets</a> 🤯
+        </p>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="testimonial-card">
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=12" alt="">
+          <div>
+            <h4>arun | spacewar</h4>
+            <span>@arunsreenath</span>
+          </div>
+        </div>
+        <p>
+          <a href="#">@takemy_tickets</a> Randomly got know about this site from here.
+          <br><br>
+          Got connected with genuine people and smoothly sold my tickets. 🔥
+        </p>
+      </div>
+      <!-- CARD 1 -->
+      <div class="testimonial-card">
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=15" alt="">
+          <div>
+            <h4>Jojiabijjan Sreenivas || தமிழ்வாஸ்</h4>
+            <span>@i_sreenivas</span>
+          </div>
+        </div>
+        <p>
+          Would’ve sent the link of TakeMyTickets to at least 100 people this week.
+          <br><br>
+          Managed to get the last minute resale tickets for the ARR concert at
+          <a href="#">takemytickets.co.in</a>
+        </p>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="testimonial-card">
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=32" alt="">
+          <div>
+            <h4>MJ</h4>
+            <span>@thaumaturgist77</span>
+          </div>
+        </div>
+        <p>
+          Makkale this site works like a charm.
+          <br><br>
+          Just got two tickets @arrahman concert.
+          <a href="#">@takemy_tickets</a> 🤯
+        </p>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="testimonial-card">
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=12" alt="">
+          <div>
+            <h4>arun | spacewar</h4>
+            <span>@arunsreenath</span>
+          </div>
+        </div>
+        <p>
+          <a href="#">@takemy_tickets</a> Randomly got know about this site from here.
+          <br><br>
+          Got connected with genuine people and smoothly sold my tickets. 🔥
+        </p>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+<!-- LIST EVENT CTA -->
+<section class="list-event-cta">
+  <div class="cta-badge">
+    <span>₹</span>
+  </div>
+
+  <div class="cta-content">
+    <h2>List your event</h2>
+    <p>
+      Lowest fees and tailored features for your events.
+      Partner with us and get your events listed on TakeMyTickets.
+    </p>
+  </div>
+
+  <button class="cta-btn"><a href="listyourevent.html">List your event</button></a>
+</section>
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h2 class="footer-logo">TAKE MY<br>TICKETS</h2>
+
+      <p class="supported">SUPPORTED BY</p>
+      <div class="support-box"><img src="zoho.svg" alt="">Zoho for Startups</div>
+      <div class="support-box"><img src="zoho.svg" alt="">Microsoft for Startups</div>
+      <div class="support-box"><img src="zoho.svg" alt="">#startupindia</div>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li>Browse events</li>
+        <li>Re-sell Tickets</li>
+        <li>List your event</li>
+        <li>Request an Event</li>
+        <li>Scanner App</li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h4>ORGANIZE EVENTS</h4>
+      <ul>
+        <li>College Fests & Culturals</li>
+        <li>Department Symposiums</li>
+        <li>Alumni Meetups</li>
+        <li>Local Workshops</li>
+        <li>Community Gatherings</li>
+        <li>Entertainment Live Events</li>
+        <li>Concerts & Stand-Up Shows</li>
+      </ul>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h4>COMPANY</h4>
+      <ul>
+        <li>Advertise with Us</li>
+        <li>For Investors</li>
+        <li>Terms and Conditions</li>
+        <li>Privacy Policy</li>
+        <li>Refund Policy</li>
+        <li>Contact Us</li>
+      </ul>
+    </div>
+
+    <!-- Column 5 -->
+    <div class="footer-col">
+      <h4>FOLLOW US</h4>
+      <div class="icon1">
+        
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-facebook"></ion-icon></a>
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-instagram"></ion-icon></a>
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-linkedin"></ion-icon></a>
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-twitter"></ion-icon></a>
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-pinterest"></ion-icon></a>
+        
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Take My Tickets. All rights reserved.
+  </div>
+</footer>
+
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- CUSTOM JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
+

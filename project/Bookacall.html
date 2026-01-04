@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cal.com Clone</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Inter, Arial, sans-serif;
+  background:#f6f7f9;
+}
+
+/* ================= BOOKING PAGE ================= */
+.booking{
+  max-width:1100px;
+  margin:40px auto;
+  background:#fff;
+  border-radius:12px;
+  padding:30px;
+  display:flex;
+  gap:30px;
+}
+
+.top-bar{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:15px;
+}
+.top-bar button{
+  padding:8px 14px;
+  background:#000;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* LEFT */
+.left{width:260px}
+.avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:#ddd;margin-bottom:10px;
+}
+.left p{color:#666;font-size:14px}
+
+/* CENTER */
+.center{flex:1}
+.weekdays,.dates{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:10px;
+}
+.weekdays div{font-size:12px;color:#777;text-align:center}
+.date{
+  padding:14px;
+  background:#eee;
+  border-radius:10px;
+  text-align:center;
+  cursor:pointer;
+}
+.date.active{background:#000;color:#fff}
+
+/* RIGHT */
+.right{width:220px}
+.time{
+  border:1px solid #ddd;
+  padding:10px;
+  border-radius:8px;
+  text-align:center;
+  margin-bottom:8px;
+  cursor:pointer;
+}
+
+/* ================= OVERLAY LOGIN ================= */
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+
+.login-box{
+  background:#fff;
+  padding:30px;
+  width:360px;
+  border-radius:12px;
+  text-align:center;
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.login-box button{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.google{background:#000;color:#fff;border:none}
+.saml{background:#fff;border:1px solid #ccc}
+.signin{background:#007bff;color:#fff;border:none}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOOKING PAGE -->
+<div class="top-bar">
+  <button onclick="openLogin()">Overlay my calendar</button>
+</div>
+
+<div class="booking">
+
+  <div class="left">
+    <div class="avatar"></div>
+    <strong>RUPANI SREEVANI</strong>
+    <h3>Let’s Talk About Your Event</h3>
+    <p>⏱ 15 min</p>
+    <p>📹 Google Meet</p>
+    <p>🌍 Asia/Kolkata</p>
+  </div>
+
+  <div class="center">
+    <h3>January 2026</h3>
+    <div class="weekdays">
+      <div>SUN</div><div>MON</div><div>TUE</div>
+      <div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+    </div>
+    <div class="dates" id="dates"></div>
+  </div>
+
+  <div class="right">
+    <h4 id="dayTitle">Sat 03</h4>
+    <div id="times"></div>
+  </div>
+
+</div>
+
+<!-- LOGIN OVERLAY (FIXED) -->
+<div class="overlay" id="loginOverlay">
+  <div class="login-box">
+    <span class="close" onclick="closeLogin()">&times;</span>
+
+    <h3>Cal.com</h3>
+    <h2>Welcome back</h2>
+
+    <button class="google">Sign in with Google</button>
+    <button class="saml">🔒 Sign in with SAML/OIDC</button>
+
+    <p>or</p>
+
+    <input type="email" placeholder="Email address">
+    <input type="password" placeholder="Password">
+
+    <button class="signin">Sign in</button>
+
+    <p style="margin-top:10px;color:#777">Don't have an account?</p>
+  </div>
+</div>
+
+<script>
+/* CALENDAR */
+const dates = document.getElementById("dates");
+const times = document.getElementById("times");
+const dayTitle = document.getElementById("dayTitle");
+
+let active=null;
+const slots=[
+"4:45pm","5:00pm","5:15pm","5:30pm",
+"5:45pm","6:00pm","6:15pm",
+"6:30pm","6:45pm","7:00pm"
+];
+
+for(let i=1;i<=31;i++){
+  const d=document.createElement("div");
+  d.className="date";
+  d.innerText=i;
+  d.onclick=()=>{
+    if(active) active.classList.remove("active");
+    d.classList.add("active");
+    active=d;
+    dayTitle.innerText="Sat "+String(i).padStart(2,"0");
+    renderTimes();
+  };
+  if(i===3){d.classList.add("active");active=d;}
+  dates.appendChild(d);
+}
+
+function renderTimes(){
+  times.innerHTML="";
+  slots.forEach(t=>{
+    const div=document.createElement("div");
+    div.className="time";
+    div.innerText=t;
+    times.appendChild(div);
+  });
+}
+renderTimes();
+
+/* OVERLAY LOGIN */
+function openLogin(){
+  document.getElementById("loginOverlay").style.display="flex";
+}
+function closeLogin(){
+  document.getElementById("loginOverlay").style.display="none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mist Festival</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+    font-family: "Inter", sans-serif;
+    background: #ffffff;
+}
+
+.event-banner {
+    border-radius: 12px;
+}
+
+.event-card {
+    background: #fff;
+    border-radius: 14px;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.detail-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.detail-item i {
+    font-size: 20px;
+    color: #222;
+}
+
+#buyBtn {
+    padding: 14px 20px;
+    font-weight: 600;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.about-text {
+    font-size: 17px;
+    line-height: 1.6;
+}
+/* ================= MAP SECTION ================= */
+.map {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.map iframe {
+    width: 100%;
+    max-width: 900px;
+    height: 420px;
+    border-radius: 12px;
+    border: 0;
+}
+
+    </style>
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container py-4">
+
+    <div class="row">
+        <!-- LEFT EVENT BANNER -->
+        <div class="col-lg-7">
+            <img src="1760670756740kcrvf5lx79q_eventCropImage.webp" class="img-fluid event-banner" alt="The Mist Festival">
+        </div>
+
+        <!-- RIGHT EVENT CARD -->
+        <div class="col-lg-5">
+            <div class="event-card shadow-sm p-4">
+
+                <h1 class="title">The Mist Festival</h1>
+
+                <div class="detail-item">
+                    <i class="bi bi-geo-alt"></i>
+                    <div>
+                        <strong>Phi Ro Sha Resort, Chennai</strong><br>
+                        6, Kilo, Kyrdem Kulai, Umsning, Meghalaya 793104
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <i class="bi bi-calendar-event"></i>
+                    <div>Fri, Jun 5 at 5:00 PM</div>
+                </div>
+
+                <div class="alert alert-light border-0 text-danger fw-semibold small p-2">
+                    <i class="bi bi-megaphone"></i> Ticket sale ends soon
+                </div>
+
+                <button id="buyBtn" class="btn btn-danger btn-lg w-100 mt-3">
+                    Buy tickets
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT EVENT -->
+    <div class="mt-5">
+        <h3 class="fw-bold">About the event</h3>
+        <p class="about-text">
+            The Mist Festival: Second Edition is about to drop the beat and it's going to be 
+            North East India's biggest techno trip, hands down!<br><br>
+            We're kicking off in the epic, cloud-kissed landscapes of Umsning, Meghalaya at Phi Ro Sha Resort.
+            The catch? The International Artist still on a need-to-know basis. It's<br><br>
+            Read more
+        </p>
+        <h3>Terms and Conditions</h3>
+        <p>The purchase or possession of this ticket constitutes acceptance of the following Terms and Conditions (T&Cs).</p>
+        <p>1. TICKET & SALE POLICY  <br><br>
+            Non-Refundable: All ticket sales are final and non-refundable. No refunds will be issued for any reason, including but not limited to, performer cancellation, change in event schedule, inclement weather (rain or shine event), injury, illness, or refusal of entry due to violation of these T&Cs.
+            Valid Ticket Required: Entry to the festival premises is strictly allowed only with a valid, official ticket (digital or physical) and a corresponding valid photo ID that matches the ticket holder's name. Lost, stolen, damaged, or tampered tickets/wristbands will be void and not re-issued or refunded.
+            Early Bird Sale Warning: This ticket is purchased under the Early Bird Sale pricing tier. Please be advised that tickets for future sales (subsequent tiers/releases) will be priced significantly higher. The price is subject to increase without prior notice as subsequent tiers are released or as the event date approaches.
+        </p><br><br>
+        <p>2. AGE LIMIT & ENTRY REQUIREMENTS<br><br>
+          Age Limit: The festival is strictly 21 years and above.
+          ID Required: All attendees must present a valid government-issued photo identification (e.g., Passport, Driver's License, Voter ID, Aadhaar Card) at the entry gate. No exceptions will be made. Failure to present valid ID will result in denied entry without a refund.
+          Wristbands: All valid ticket holders will be issued a non-transferable wristband upon entry. This wristband must be worn at all times and is required for re-entry (if permitted) and general access. Any tampered or broken wristband will be rendered void.  
+        </p>
+        <p>3. CONDUCT & SAFETY POLICIES<br><br>
+        Zero-Tolerance for Weapons: Carrying any form of weapon, including but not limited to knives, firearms, self-defence sprays, sharp objects, or any item that could be considered a weapon or cause harm, is strictly forbidden. Any person found in possession of a weapon will be immediately ejected, and the matter will be reported to the local law enforcement authorities.
+        Prohibited Items & Search: All attendees and their belongings are subject to search upon entry and at any point during the event. Organizers reserve the right to refuse entry to anyone carrying prohibited items, which include illegal substances, outside food/beverages (including alcohol), glass containers, fireworks, or any item deemed a safety risk. Illegal substances are strictly prohibited and will result in immediate ejection and police notification.
+        le Safety & Harassment: The festival is committed to creating a safe and inclusive environment for all, especially female attendees. We operate a Zero-Tolerance Policy for harassment, sexual harassment, unsolicited physical contact, stalking, intimidation, or any disrespectful or threatening behaviour. Any person found violating this policy will be immediately ejected from the venue without a refund and may be reported to the authorities. Designated 'Safe Spaces' or trained staff members will be clearly available for reporting and assistance.
+        Behavior: Attendees must behave respectfully towards all staff, artists, and fellow attendees. Unruly, disruptive, or violent behaviour will result in immediate ejection from the festival.
+       </p>
+       <p>4. GENERAL TERMS
+        Line-up Changes: The line-up of performers and set times are subject to change without notice. No refunds will be offered in the event of any changes to the artist line-up.
+        Loss/Damage: The organizers are not responsible for any personal injury, illness, loss, or damage to personal belongings (including vehicles) sustained at the festival premises. Attendees attend at their own risk.
+        Consent to Image Use: By entering the event, the ticket holder consents to being photographed, filmed, and recorded, and grants the organizers the right to use such footage for promotional, marketing, and archival purposes without compensation.
+        Right of Admission: The organizers reserve the right to refuse admission or eject any person from the venue at their sole discretion, without reason or refund, for violation of these T&Cs, illegal acts, or any other activity deemed disruptive or dangerous
+       </p>
+
+
+    </div>
+
+</div>
+<div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.3368454473216!2d78.39732687498771!3d17.4914265834137!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91b4c79efddd%3A0xc28555c2041d85a4!2sKPHP%20COLONY!5e0!3m2!1sen!2sin!4v1757867223097!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          </div>
+
+
+<!-- ================= LOGIN MODAL ================= -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content p-2">
+
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Login to Continue</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <form id="loginForm">
+
+          <label class="mb-1">Email</label>
+          <input type="email" id="email" class="form-control mb-3" required>
+
+          <label class="mb-1">Password</label>
+          <input type="password" id="password" class="form-control mb-3" required>
+
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const buyBtn = document.getElementById("buyBtn");
+const loginModal = new bootstrap.Modal(document.getElementById("loginModal"));
+
+buyBtn.addEventListener("click", () => {
+    loginModal.show();
+});
+
+document.getElementById("loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    if (email.trim() && pass.trim()) {
+        alert("Login successful! Redirecting...");
+        window.location.href = "tickets.html";
+    } else {
+        alert("Please enter email & password");
+    }
+});
+
+</script>
+
+</body>
+</html>

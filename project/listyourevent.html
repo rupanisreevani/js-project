@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Event Platform</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome (for social icons used in markup) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- CUSTOM CSS -->
+  <style>
+    /* ---------- GENERAL RESET ---------- */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: #ffffff;
+  color: #222;
+}
+
+.page-wrap {
+  padding: 40px 20px;
+  background: #fff5f7;
+  text-align: center;
+  position: relative;
+}
+
+/* ---------- TOP PILL ---------- */
+.top-pill {
+  background: #ff3b63;
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 14px;
+  display: inline-block;
+  margin-bottom: 25px;
+}
+
+/* ---------- HERO ---------- */
+.hero-title {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.accent {
+  color: #ff3b63;
+}
+
+.list-btn {
+  margin-top: 25px;
+  background: #ff3b63;
+  color: #fff;
+  border: none;
+  padding: 12px 34px;
+  border-radius: 40px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.list-btn:hover {
+  background: #ff244e;
+}
+
+/* ---------- RUPEE CIRCLE ---------- */
+.rupee-emblem {
+  position: relative;
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.rupee-svg {
+  width: 260px;
+  animation: spin 10s linear infinite;
+}
+
+.text-wrap text {
+  fill: #ff3b63;
+  font-weight: 600;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ---------- SAVINGS CALCULATOR ---------- */
+.section-container {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.btn-calc {
+  background: #ffe6eb;
+  color: #ff3b63;
+  padding: 8px 16px;
+  border-radius: 40px;
+  border: none;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.title {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 35px;
+}
+
+.title span {
+  color: #ff3b63;
+}
+
+/* ---------- SLIDERS ---------- */
+.label {
+  text-align: left;
+  width: 90%;
+  max-width: 500px;
+  margin: 0 auto;
+  font-weight: 600;
+}
+
+.slider {
+  width: 90%;
+  max-width: 500px;
+  margin: 10px auto 25px;
+}
+
+.slider-value {
+  float: right;
+  color: #ff3b63;
+  font-weight: 600;
+}
+
+/* ---------- CALC CARDS ---------- */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.card {
+  background: #fff;
+  width: 260px;
+  padding: 22px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+  margin-bottom: 5px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.earn {
+  font-size: 34px;
+  font-weight: 800;
+  color: #3ccf65;
+  margin: 8px 0;
+}
+
+.earn.bad {
+  color: #ff3b63;
+}
+
+.tag {
+  background: #e9fff0;
+  color: #0f9d47;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+.tag.bad {
+  background: #ffe6eb;
+  color: #ff3b63;
+}
+
+/* ---------- 3 STEPS ---------- */
+.steps-container {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.steps-title {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.steps-title span {
+  color: #ff3b63;
+}
+
+.sub-text {
+  margin-bottom: 30px;
+  color: #444;
+}
+
+.steps-container .cards {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.steps-container .card {
+  width: 260px;
+  padding: 25px;
+  border-radius: 25px;
+  background: #fff;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.05);
+}
+
+.icon-box img {
+  width: 55px;
+  height: 55px;
+  margin-bottom: 15px;
+}
+
+.step-number {
+  font-size: 48px;
+  color: #ff3b63;
+  font-weight: 800;
+}
+
+.card-title {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+ /* Title */
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000;
+            line-height: 1.3;
+        }
+
+        .big-title {
+            text-align: center;
+            font-size: 60px;
+            font-weight: 800;
+            margin-top: 40px;
+            line-height: 1.1;
+        }
+
+        .section1-container {
+            display: flex;
+            gap: 30px;
+            padding: 50px 80px;
+            flex-wrap: wrap;
+        }
+
+        .card-box {
+            flex: 1;
+            padding: 60px;
+            border-radius: 40px;
+            background: #fde8ee; /* light pink */
+            position: relative;
+            min-width: 280px;
+        }
+
+        .card-box h2 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .card-box p {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .card-box img {
+            width: 200px;
+            position: absolute;
+            right: 40px;
+            bottom: 40px;
+        }
+
+        /* RIGHT CARD */
+        .right-card {
+            background: #ff155f; /* bright pink */
+            color: white;
+        }
+
+        .right-card h2 {
+            color: white;
+        }
+
+        .right-card img {
+            width: 260px;
+            border-radius: 20px;
+        }
+
+        .community-section {
+            max-width: 1300px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 60px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .highlight {
+            color: #ff2b70;
+        }
+
+        /* Cards Layout */
+        .cards {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #ffeef3;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .bottom-text {
+            margin-top: 25px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .event-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .event-box img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .event-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .event-count {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .announcement-box,
+        .poll-box {
+            background: #d8fdd4;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .poll-option {
+            background: #c5f3c0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Section Wrapper */
+.event-hero-section {
+    padding: 80px 20px;
+    font-family: "Inter", sans-serif;
+    background: #fff;
+}
+
+/* Main Heading */
+.main-heading {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+/* Pink Highlight Line */
+.highlight-text {
+    color: #ff2f6d;
+}
+
+/* Sub-text */
+.sub-text {
+    font-size: 18px;
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    color: #333;
+}
+
+/* Right-side Feature Box */
+.feature-card {
+    margin: 40px auto;
+    width: 600px;
+    height: 600px;
+    background: #ffeeef;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.feature-img {
+    width: 70%;
+}
+
+
+/* ================= GLOBAL ================= */
+body{
+  margin:0;
+  font-family: "Inter", sans-serif;
+  background:#fff;
+  color:#000;
+}
+
+/* ================= ABOUT SECTION ================= */
+.about-section{
+  padding:80px 20px;
+  background:#fff;
+}
+
+.about-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  gap:40px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+/* LEFT */
+.about-left{
+  flex:1;
+  min-width:280px;
+}
+
+.about-left h1{
+  font-size:56px;
+  font-weight:800;
+  line-height:1.1;
+  margin-bottom:20px;
+}
+
+.about-left p{
+  font-size:20px;
+  color:#333;
+  margin-bottom:30px;
+}
+
+.about-btn{
+  background:#000;
+  color:#fff;
+  border:none;
+  padding:14px 36px;
+  font-size:18px;
+  border-radius:50px;
+  cursor:pointer;
+}
+
+/* RIGHT */
+.about-right{
+  flex:1;
+  min-width:280px;
+  background:#f7f7f7;
+  border-radius:40px;
+  padding:50px;
+  text-align:center;
+}
+
+.about-logo{
+  background:#ff2463;
+  padding:50px;
+  border-radius:30px;
+  margin-bottom:25px;
+}
+
+.about-logo h2{
+  color:#fff;
+  font-size:42px;
+  font-weight:800;
+  line-height:1.1;
+}
+
+.about-tagline{
+  font-size:22px;
+  font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+  background:#000;
+  color:#fff;
+  padding:60px 20px 20px;
+}
+
+.footer-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr 2fr 1fr;
+  gap:40px;
+}
+
+/* BRAND */
+.footer-brand img{
+  width:140px;
+  margin-bottom:20px;
+}
+
+.footer-muted{
+  font-size:12px;
+  color:#aaa;
+  margin-bottom:10px;
+}
+
+.footer-sponsors img{
+  width:120px;
+  display:block;
+  margin-bottom:10px;
+}
+
+/* LINKS */
+.footer-links{
+  display:flex;
+  gap:40px;
+}
+
+.footer-links h4{
+  font-size:13px;
+  color:#aaa;
+  margin-bottom:15px;
+}
+
+.footer-links a{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  margin-bottom:10px;
+  font-size:16px;
+}
+
+/* SOCIAL */
+.footer-social h4{
+  color:#aaa;
+  margin-bottom:15px;
+}
+
+.footer-social a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  text-decoration:none;
+  margin-bottom:12px;
+  font-size:16px;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom{
+  margin-top:40px;
+  border-top:1px solid #222;
+  padding-top:15px;
+  text-align:center;
+  color:#aaa;
+  font-size:15px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .about-left h1{
+    font-size:38px;
+  }
+
+  .about-container{
+    flex-direction:column;
+  }
+
+  .footer-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .footer-links{
+    flex-direction:column;
+  }
+
+  .footer-social a{
+    justify-content:center;
+  }
+}
+
+
+
+
+
+    
+
+
+
+
+
+@media (min-width: 320px) and (max-width: 425px) {
+
+  /* Global */
+  body {
+    font-size: 14px;
+  }
+
+  /* HERO */
+  .hero-title,
+  .main-heading,
+  h1 {
+    font-size: 32px;
+  }
+
+  .big-title {
+    font-size: 38px;
+  }
+
+  .left h1 {
+    font-size: 36px;
+  }
+
+  .left p {
+    font-size: 16px;
+  }
+
+  .list-btn,
+  .btn {
+    font-size: 16px;
+    padding: 12px 26px;
+  }
+
+  /* Rupee Circle */
+  .rupee-svg {
+    width: 200px;
+  }
+
+  /* Cards */
+  .card,
+  .steps-container .card,
+  .card-box {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .card-container,
+  .steps-container .cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Section layout */
+  .section1-container,
+  .dfii {
+    padding: 30px 20px;
+    flex-direction: column;
+  }
+
+  .left,
+  .right-card {
+    width: 100%;
+  }
+
+  /* Feature card */
+  .feature-card {
+    width: 100%;
+    height: auto;
+    padding: 30px;
+  }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .social-list a {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 426px) and (max-width: 768px) {
+
+  /* HERO */
+  .hero-title,
+  .main-heading,
+  h1 {
+    font-size: 44px;
+  }
+
+  .big-title {
+    font-size: 48px;
+  }
+
+  .left h1 {
+    font-size: 48px;
+  }
+
+  .left p {
+    font-size: 18px;
+  }
+
+  /* Rupee Circle */
+  .rupee-svg {
+    width: 230px;
+  }
+
+  /* Cards */
+  .card {
+    width: 300px;
+  }
+
+  .card-container,
+  .steps-container .cards {
+    justify-content: center;
+  }
+
+  /* Section spacing */
+  .section1-container,
+  .dfii {
+    padding: 40px 40px;
+    flex-direction: column;
+  }
+
+  .left,
+  .right-card {
+    width: 100%;
+  }
+
+  /* Feature card */
+  .feature-card {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-links {
+    gap: 32px;
+  }
+}
+
+
+
+ 
+</style>
+</head>
+
+<body>
+
+<!-- ================= HERO SECTION ================= -->
+<div class="page-wrap">
+  <div class="top-pill">Lowest fees in the market!</div>
+
+  <div class="hero">
+    <h1 class="hero-title">
+      Affordable Event<br>
+      Ticketing <span class="accent">Platform</span><br>
+      tailored to your needs.
+    </h1>
+
+    <button class="list-btn" data-bs-toggle="modal" data-bs-target="#authModal">
+      List your event
+    </button>
+  </div>
+
+  <!-- Rupee Circle -->
+  <div class="rupee-emblem">
+    <svg viewBox="0 0 300 300" class="rupee-svg" aria-hidden="true">
+      <defs>
+        <path id="circPath" d="M150,20 a130,130 0 1,1 0,260 a130,130 0 1,1 0,-260" />
+      </defs>
+
+      <ellipse cx="150" cy="150" rx="130" ry="130" fill="rgba(255,235,238,0.6)"/>
+      <g class="text-wrap">
+        <text font-size="14" letter-spacing="2">
+          <textPath href="#circPath">
+            • CHEAPEST FEES • CHEAPEST FEES • CHEAPEST FEES •
+          </textPath>
+        </text>
+      </g>
+
+      <circle cx="150" cy="150" r="46" fill="#ff3b63" />
+      <text x="150" y="162" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">₹</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ================= LOGIN MODAL ================= -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Login / Signup</h3>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <label>Email</label>
+        <input type="email" class="form-control mb-3">
+
+        <label>Password</label>
+        <input type="password" class="form-control mb-4">
+
+        <button class="btn btn-primary w-100">Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SAVINGS CALCULATOR ================= -->
+<div class="section-container">
+
+  <button class="btn-calc">Calculate your savings</button>
+
+  <h1 class="title">
+    <span>Save more</span> on event fees with us!
+  </h1>
+
+  <!-- Sliders -->
+  <label class="label">Avg. Entry Fee <span id="feeValue" class="slider-value">₹ 1000</span></label>
+  <input type="range" min="100" max="2000" value="1000" id="avgFee" class="slider">
+
+  <label class="label">Attendees Per Event <span id="attendeeValue" class="slider-value">100</span></label>
+  <input type="range" min="10" max="500" value="100" id="attendees" class="slider">
+
+  <div class="card-container">
+    <div class="card" id="cardTMT">
+      <h3>TakeMyTickets</h3>
+      <p>You earn</p>
+      <div class="earn" id="earnTMT">₹ 0</div>
+      <div class="tag" id="saveTMT">You save ₹0</div>
+    </div>
+
+    <div class="card">
+      <h3>BookMyShow</h3>
+      <p>You earn</p>
+      <div class="earn bad" id="earnBMS">₹ 0</div>
+      <div class="tag bad" id="extraBMS">₹ 0 extra in fees</div>
+    </div>
+
+    <div class="card">
+      <h3>Paytm Insider</h3>
+      <p>You earn</p>
+      <div class="earn bad" id="earnPI">₹ 0</div>
+      <div class="tag bad" id="extraPI">₹ 0 extra in fees</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3 STEPS ================= -->
+<section class="steps-container">
+  <h1 class="steps-title">List your event in <span>3 simple steps</span></h1>
+  <div class="sub-text">Ticketing that doesn’t suck Seriously</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon-box"><img src="https://cdn-icons-png.flaticon.com/512/747/747310.png" alt=""></div>
+      <div class="step-number">1</div>
+      <div class="card-title">Add basic details about your event</div>
+    </div>
+
+    <div class="card">
+      <div class="icon-box"><img src="https://cdn-icons-png.flaticon.com/512/1159/1159633.png" alt=""></div>
+      <div class="step-number">2</div>
+      <div class="card-title">Add Ticket categories</div>
+    </div>
+
+    <div class="card">
+      <div class="icon-box"><img src="https://cdn-icons-png.flaticon.com/512/709/709496.png" alt=""></div>
+      <div class="step-number">3</div>
+      <div class="card-title">Booking details and publish</div>
+    </div>
+  </div>
+</section>
+
+<h1 class="big-title">
+  We understand your needs better<br>
+  than everyone else
+</h1>
+
+<div class="section1-container">
+
+  <!-- LEFT CARD -->
+  <div class="card-box">
+      <h2>Fastest event payout</h2>
+      <p>Stay ahead of the game with fresh tips every week.</p>
+      <img src="mailcheck.png" alt="" onerror="this.style.display='none'">
+  </div>
+
+  <!-- RIGHT CARD -->
+  <div class="card-box right-card">
+      <h2>Ticket scanning<br>made easy</h2>
+      <img src="phone qr.png" alt="" onerror="this.style.display='none'">
+  </div>
+
+  <div class="card-box">
+    <h2>Event Reports</h2>
+    <img src="framer3.png" alt="" onerror="this.style.display='none'">
+  </div>
+
+  <div class="card-box right-card">
+    <h2>Real-time Detailed Analytics</h2>
+    <p>Get real-time analytics at your fingertips. Manage your attendees effortlessly.</p>
+    <img src="framer2.png" alt="" onerror="this.style.display='none'">
+  </div>
+
+</div>
+
+<div class="community-section">
+
+  <h1>
+      Create and manage<br>
+      <span class="highlight">Communities</span> effortlessly
+  </h1>
+
+  <div class="cards">
+
+      <!-- CARD 1 -->
+      <div class="card">
+          <div class="card-title">Attendees</div>
+
+          <div class="event-box">
+              <img src="https://i.pravatar.cc/80?img=32" alt="">
+              <div>
+                  <div class="event-name">Event 1</div>
+                  <div class="event-count">245 attendees</div>
+              </div>
+          </div>
+
+          <div class="event-box">
+              <img src="https://i.pravatar.cc/80?img=12" alt="">
+              <div>
+                  <div class="event-name">Event 2</div>
+                  <div class="event-count">302 attendees</div>
+              </div>
+          </div>
+
+          <div class="bottom-text">
+              Manage your attendees in one place
+          </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card">
+          <div class="card-title">Announcements</div>
+
+          <div class="announcement-box">
+              Hey folks, the event is all set to start at 6:00PM.  
+              Make sure you're on time!
+              <br><br>
+              <small>Read by 245 attendees</small>
+          </div>
+
+          <div class="bottom-text">
+              Share announcements & updates directly
+          </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card">
+          <div class="card-title">Engage and get feedback</div>
+
+          <div class="poll-box">
+              <strong>How was the event?</strong>  
+              <small style="float:right;">323 votes</small>
+
+              <div class="poll-option">
+                  <span>It was really good!</span> <span>75%</span>
+              </div>
+
+              <div class="poll-option" style="margin-top: 15px;">
+                  <span>Meh, I've seen better</span> <span>25%</span>
+              </div>
+          </div>
+
+          <div class="bottom-text">
+              Keep your audience engaged
+          </div>
+      </div>
+
+  </div>
+</div>
+
+<section class="event-hero-section">
+  <div class="container text-center">
+      
+      <h1 class="main-heading">
+          Turn your College Event into the 
+          <span class="highlight-text">Talk<br>of the Town!</span>
+      </h1>
+
+      <p class="sub-text">
+          Imagine what you could do with the money saved on ticketing fees – better entertainment, 
+          cooler decorations, more refreshments! We help you maximize your event budget with our 
+          unbeatable commission.
+      </p>
+
+      <div class="feature-card">
+          <img src="p1.png" class="feature-img" alt="" onerror="this.style.display='none'">
+      </div>
+
+  </div>
+</section>
+
+
+<!-- !-- ================= FOOTER ================= --> 
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div class="footer-brand">
+      <img src="logo-white.png" alt="Logo" onerror="this.style.display='none'">
+      <p class="footer-muted">SUPPORTED BY</p>
+      <div class="footer-sponsors">
+        <img src="zoho.svg" alt="" onerror="this.style.display='none'">
+        <img src="zoho.svg" alt="" onerror="this.style.display='none'">
+        <img src="zoho.svg" alt="" onerror="this.style.display='none'">
+      </div>
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-links">
+      <div>
+        <h4>QUICK LINKS</h4>
+        <a href="#">Browse Events</a>
+        <a href="#">List Your Event</a>
+        <a href="#">Scanner App</a>
+      </div>
+
+      <div>
+        <h4>ORGANIZE EVENTS</h4>
+        <a href="#">College Fests</a>
+        <a href="#">Workshops</a>
+        <a href="#">Concerts</a>
+      </div>
+
+      <div>
+        <h4>COMPANY</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="footer-social">
+      <h4>FOLLOW US</h4>
+      <a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+      <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+      <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © <span id="year"></span> Take My Tickets. All rights reserved.
+  </div>
+</footer>
+
+
+
+
+
+    
+<!-- ================= BOOTSTRAP + CUSTOM JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ------- SELECTORS -------
+const feeSlider = document.getElementById("avgFee");
+const attendeesSlider = document.getElementById("attendees");
+
+const feeValue = document.getElementById("feeValue");
+const attendeeValue = document.getElementById("attendeeValue");
+
+const earnTMT = document.getElementById("earnTMT");
+const earnBMS = document.getElementById("earnBMS");
+const earnPI = document.getElementById("earnPI");
+
+const saveTMT = document.getElementById("saveTMT");
+const extraBMS = document.getElementById("extraBMS");
+const extraPI = document.getElementById("extraPI");
+
+// ------- CONSTANT FEES -------
+const feeTMT = 0.03; // 3%
+const feeBMS = 0.10; // 10%
+const feePI = 0.08;  // 8%
+
+// ------- UPDATE VALUES -------
+function updateCalculator() {
+  let ticket = parseInt(feeSlider.value);
+  let people = parseInt(attendeesSlider.value);
+
+  feeValue.textContent = `₹ ${ticket}`;
+  attendeeValue.textContent = people;
+
+  let totalRevenue = ticket * people;
+
+  let tmtEarn = Math.round(totalRevenue - totalRevenue * feeTMT);
+  let bmsEarn = Math.round(totalRevenue - totalRevenue * feeBMS);
+  let piEarn = Math.round(totalRevenue - totalRevenue * feePI);
+
+  let saveAmount = tmtEarn - bmsEarn;
+
+  earnTMT.textContent = `₹ ${tmtEarn}`;
+  earnBMS.textContent = `₹ ${bmsEarn}`;
+  earnPI.textContent = `₹ ${piEarn}`;
+
+  saveTMT.textContent = `You save ₹${Math.abs(saveAmount)}`;
+  // show positive/negative phrasing depending on value
+  extraBMS.textContent = (bmsEarn - tmtEarn >= 0) ? `₹${bmsEarn - tmtEarn} extra in fees` : `₹${tmtEarn - bmsEarn} less in fees`;
+  extraPI.textContent = (piEarn - tmtEarn >= 0) ? `₹${piEarn - tmtEarn} extra in fees` : `₹${tmtEarn - piEarn} less in fees`;
+}
+
+// ------- EVENT LISTENERS -------
+feeSlider.addEventListener("input", updateCalculator);
+attendeesSlider.addEventListener("input", updateCalculator);
+
+// ------- INITIAL LOAD -------
+updateCalculator();
+
+// set current year in footer
+document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+
+</script>
+
+</body>
+</html>
