@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Footer</title>
+
+<!-- Ionicons CDN -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+.footer{
+  background:#0c0c0c;
+  color:#fff;
+  padding:60px 80px 20px;
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+.footer-logo{
+  font-weight:800;
+  font-size:28px;
+  line-height:1.2;
+}
+
+.supported{
+  color:#999;
+  font-size:12px;
+  margin:20px 0 10px;
+}
+
+.support-box{
+  background:#fff;
+  color:#000;
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:10px;
+  width:200px;
+  font-size:14px;
+  text-align:center;
+}
+
+.footer-col h4{
+  color:#999;
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col ul li{
+  margin-bottom:10px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.footer-col ul li:hover{
+  color:#ff2c5d;
+}
+
+/* Social Icons */
+.icon1{
+  display:flex;
+  gap:15px;
+}
+
+.icon1 a{
+  color:#fff;
+  font-size:22px;
+  transition:0.3s;
+}
+
+.icon1 a:hover{
+  color:#ff2c5d;
+  transform:translateY(-3px);
+}
+
+.footer-bottom{
+  border-top:1px solid #222;
+  margin-top:40px;
+  padding-top:20px;
+  text-align:center;
+  font-size:14px;
+  color:#aaa;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .footer{
+    padding:40px 20px;
+  }
+  .footer-container{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h2 class="footer-logo">TAKE MY<br>TICKETS</h2>
+
+      <p class="supported">SUPPORTED BY</p>
+      <div class="support-box"><img src="zoho.svg" alt="">Zoho for Startups</div>
+      <div class="support-box"><img src="zoho.svg" alt="">Microsoft for Startups</div>
+      <div class="support-box"><img src="zoho.svg" alt="">#startupindia</div>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li>Browse events</li>
+        <li>Re-sell Tickets</li>
+        <li>List your event</li>
+        <li>Request an Event</li>
+        <li>Scanner App</li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h4>ORGANIZE EVENTS</h4>
+      <ul>
+        <li>College Fests & Culturals</li>
+        <li>Department Symposiums</li>
+        <li>Alumni Meetups</li>
+        <li>Local Workshops</li>
+        <li>Community Gatherings</li>
+        <li>Entertainment Live Events</li>
+        <li>Concerts & Stand-Up Shows</li>
+      </ul>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h4>COMPANY</h4>
+      <ul>
+        <li>Advertise with Us</li>
+        <li>For Investors</li>
+        <li>Terms and Conditions</li>
+        <li>Privacy Policy</li>
+        <li>Refund Policy</li>
+        <li>Contact Us</li>
+      </ul>
+    </div>
+
+    <!-- Column 5 -->
+    <div class="footer-col">
+      <h4>FOLLOW US</h4>
+      <div class="icon1">
+        
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-facebook"></ion-icon></a>
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-instagram"></ion-icon></a>
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-linkedin"></ion-icon></a>
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-twitter"></ion-icon></a>
+        <a href="https://takemytickets.co.in/"><ion-icon name="logo-pinterest"></ion-icon></a>
+        
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Take My Tickets. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
